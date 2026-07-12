@@ -1,11 +1,8 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
 import { FiDownload, FiMail, FiChevronDown } from 'react-icons/fi'
 import { heroPhrases } from '../data/portfolioData'
 
 function HeroSection() {
-  const [imageError, setImageError] = useState(false)
-
   return (
     <section className="hero-section" id="home">
       <div className="hero-grid">
@@ -15,7 +12,7 @@ function HeroSection() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="eyebrow">Cyber • Robotic • Red</p>
+          <p className="eyebrow">INTELECT • PROFESIONAL • ELEGANT</p>
           <h1>Justine Khalid</h1>
           <div className="typing-row" aria-label="Professional roles">
             <span className="typing-prefix">I am a</span>
@@ -45,23 +42,12 @@ function HeroSection() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          {!imageError ? (
-            <img
-              src="/justine.jpg"
-              alt="Justine Khalid"
-              className="hero-photo"
-              onError={() => setImageError(true)}
-            />
-          ) : (
-            <div className="robot-shell">
-              <div className="robot-head" />
-              <div className="robot-body" />
-              <div className="robot-arm left" />
-              <div className="robot-arm right" />
-              <div className="robot-leg left" />
-              <div className="robot-leg right" />
-            </div>
-          )}
+          <img
+            src={`${import.meta.env.BASE_URL}justine.jpg`}
+            alt="Justine Khalid"
+            className="hero-photo"
+            loading="eager"
+          />
         </motion.div>
       </div>
 
